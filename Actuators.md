@@ -1,0 +1,1 @@
+The rudder and the sail of the sailboat are controlled with servos.
