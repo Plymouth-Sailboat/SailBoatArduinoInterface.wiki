@@ -1,8 +1,8 @@
-The Arduino have multiple low-level controller (called Modes in our case) depending on the task you want it to have.
+The Arduino has multiple low-level controller (we call them Modes) depending on the task you want it to have.
 To change the Mode, the PC has to send a message to the Arduino, asking it to change the mode.
 
 ## Standby Mode
-When the arduino starts, it goes directly into standby mode. It does nothing but acquire sensors data and send them to the PC.
+When the arduino starts, it goes directly into standby mode. It does nothing but acquire sensors data and send them to the PC. It will ignore any message coming from the PC.
 
 ## Rudder-Sail Control Mode
 In this mode, the arduino gets the control message from the PC and acts them directly to the rudder and the sail. As such, the control message should contain the input angle of the rudder, and the input angle of the sail.
