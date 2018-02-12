@@ -1,0 +1,1 @@
+The arduino is connected to multiple sensors
