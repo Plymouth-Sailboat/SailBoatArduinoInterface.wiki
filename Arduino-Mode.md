@@ -8,8 +8,13 @@ When the arduino starts, it goes directly into standby mode. It does nothing but
 In this mode, the arduino gets the control message from the PC and acts them directly to the rudder and the sail. As such, the control message should contain the input angle of the rudder, and the input angle of the sail.
 
 ## Heading Control Mode
-In this mode, the arduino gets a heading message from the PC and calculates the optimal rudder and sail angle according to the input heading and wind direction.
+In this mode, the arduino gets a heading vector from the PC and calculates the optimal rudder and sail angle according to the input heading (and its norm) and wind direction.
 
 ## RC Mode
 The RC Mode is a special mode. In this mode, the arduino ignores the PC control messages and only acts according to the Radio Controller Receiver.
 This mode can be activated by the PC or a Radio Controller itself (with a special combination).
+
+## Go Home Mode
+The Go Home Mode is a special mode. In this mode, the arduino ignores the PC control messages and acts on its own. It is a security feature in case the PC shuts down. When the sailboat turns on, it keeps a record of the first GPS location it gets. The Go Home Mode sails the boat to this initial GPS location.
+
+The controller base class has an implicit watchdog implemented inside its loop, sending messages every 30 seconds to the Arduino. If the Arduino doesn't receive the message for 5 minutes, it will automatically set its mode to Go Home Mode.
