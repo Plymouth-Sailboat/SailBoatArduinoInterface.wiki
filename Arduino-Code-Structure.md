@@ -10,7 +10,9 @@ The main code revolves around the class Sailboat. You can see this class as the 
 There are 3 interfaces : Actuator, Sensor and Controller. Each of these interfaces are self-explanatory but we will explain them in detail. 
 
 ## Sailboat Class
-The Sailboat object contains all the sensors and actuators attached to it. It updates them and acts on them. It is also a container to a controller. This class is a _Singleton_.
+The Sailboat object contains all the sensors and actuators attached to it. It updates them and acts on them. It is also a container to a controller. Only one controller can be set a time on the sailboat so that there are no confusion in control schemes.
+
+This class is a _Singleton_ so that it can be accessed easily by whatever scripts inside the arduino and ensures that only one class has control over its components.
 
 This object can then give access to all it's component with which the controllers can act upon.
 
