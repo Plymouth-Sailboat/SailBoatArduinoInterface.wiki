@@ -1,4 +1,4 @@
-Welcome to the SailBoatArduinoInterface wiki!
+The arduino project here is to be used in conjunction with the [Raspberry PI Repo](https://github.com/Plymouth-Sailboat/SailBoatROS). The Arduino is specifically used to acquire data from the multiple sensors, act on the actuators and send data to the PC.
 
 If you want an overview of the hardware inside the Sailboat please see [Hardware specifications](https://github.com/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Hardware).
 
