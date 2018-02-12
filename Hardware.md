@@ -4,5 +4,7 @@ Here are the connections :
 The circuit is simplified here, but each SDA SCL have pull-ups, and the power management part outputs 3.3V and 5v for the different sensors and computers.
 
 Here is a detailed list of the sensors used : [Sensors](https://github.com/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Sensors)
+
 Here is a detailed list of the actuators used : [Actuators](https://github.com/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Actuators)
+
 If you need some information of the embeded computer used inside the boat : [Computer](https://github.com/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Computer)
