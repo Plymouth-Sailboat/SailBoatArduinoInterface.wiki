@@ -1,0 +1,1 @@
+The Arduino have multiple modes depending on the task you want it to have.
