@@ -1,5 +1,5 @@
 Here are the connections : 
-![Arduino connections](http://165.227.238.42/wp-content/uploads/2018/02/Arduino_bb-e1518446757941.jpg)
+![Arduino connections](http://165.227.238.42/wp-content/uploads/2018/02/Arduino_bb-e1518529454213.png)
 
 The circuit is simplified here, but each SDA SCL have pull-ups, and the power management part outputs 3.3V and 5v for the different sensors and computers.
 
