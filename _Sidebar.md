@@ -1,5 +1,6 @@
 * [Home](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki)
 * [Hardware](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Hardware)
+  * [Power](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Power-Consumption)
   * [Sensors](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Sensors)
   * [Actuators](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Actuators)
   * [Computer](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Computer)
