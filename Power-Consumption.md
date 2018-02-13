@@ -1,0 +1,1 @@
+We will list the power consumption of each components and talk about the battery.
