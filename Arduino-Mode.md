@@ -1,5 +1,6 @@
 The Arduino has multiple low-level controller (we call them Modes) depending on the task you want it to have.
 To change the Mode, the PC has to send a message to the Arduino, asking it to change the mode. To see how the PC asks for the Arduino mode, refer to [Making Your Own Controller](/Plymouth-Sailboat/SailBoatROS/wiki/Making-a-controller-(Cpp)) on the Raspberry Pi.
+The Arduino will parse the [geometry_msgs::Twist](http://docs.ros.org/api/geometry_msgs/html/msg/Twist.html) message sent by the Raspberry Pi and act upon the actuators depending on the mode chosen.
 
 ## Standby Mode
 When the arduino starts, it goes directly into standby mode. It does nothing but acquire sensors data and send them to the PC. It will ignore any message coming from the PC.
@@ -11,10 +12,21 @@ In this mode, the arduino gets the control message from the PC and acts them dir
 
 To send the rudder-sail control mode message, use `CONTROLLER::RUDDER_SAIL`.
 
+The Twist message will be parsed as such : 
+```
+rudder_angle = message.angular.x
+sail_angle = message.angular.y
+```
+
 ## Heading Control Mode
 In this mode, the arduino gets a heading vector from the PC and calculates the optimal rudder and sail angle according to the input heading (and its norm) and wind direction.
 
 To send the heading control mode message, use `CONTROLLER::HEADING`.
+
+The Twist message will be parsed as such : 
+```
+heading = message.linear
+```
 
 ## RC Mode
 The RC Mode is a special mode. In this mode, the arduino ignores the PC control messages and only acts according to the Radio Controller Receiver.
