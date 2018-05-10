@@ -18,6 +18,10 @@ The Twist message will be parsed as such :
 rudder_angle = message.angular.x
 sail_angle = message.angular.y
 ```
+If the boat has a 2nd rudder, it can be controlled with the z component of the message : 
+```
+rudder2_angle = message.angular.z
+```
 
 ## Heading Control Mode
 In this mode, the arduino gets a heading vector from the PC and calculates the optimal rudder and sail angle according to the input heading (and its norm) and wind direction.
