@@ -23,6 +23,32 @@ If the boat has a 2nd rudder, it can be controlled with the z component of the m
 rudder2_angle = message.angular.z
 ```
 
+## Sail-Heading Control Mode
+In this mode, the arduino will put an optimal rudder angle corresponding to the heading. As such, the control message should contain the input angle of the sail, and the vector corresponding to the heading. The heading has to be in the boat reference. Axis Y being in front of the boat and Z axis up.
+
+To send the sail-heading control mode message, use `MODE::SAIL_HEADING`.
+
+The Twist message will be parsed as such : 
+```
+sail_angle = message.angular.y
+heading = [message.angular.x, message.angular.y]
+```
+If the boat has a 2nd rudder, it will have an optimal rudder angle. 
+
+## Rudder Control Mode
+In this mode, the arduino will put an optimal sail angle. As such, the control message should only contain the input angle of the rudder.
+
+To send the rudder control mode message, use `MODE::RUDDER`.
+
+The Twist message will be parsed as such : 
+```
+rudder_angle = message.angular.x
+```
+If the boat has a 2nd rudder, it can be controlled with the z component of the message : 
+```
+rudder2_angle = message.angular.z
+```
+
 ## Heading Control Mode
 In this mode, the arduino gets a heading vector from the PC and calculates the optimal rudder and sail angle according to the input heading (and its norm) and wind direction.
 
