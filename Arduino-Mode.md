@@ -50,13 +50,19 @@ rudder2_angle = message.angular.z
 ```
 
 ## Heading Control Mode
-In this mode, the arduino gets a heading vector from the PC and calculates the optimal rudder and sail angle according to the input heading (and its norm) and wind direction.
+In this mode, the arduino gets a heading vector/angle from the PC and calculates the optimal rudder and sail angle according to the input heading (and its norm) and wind direction.
 
 To send the heading control mode message, use `MODE::HEADING`.
 
+A vector can be sent in the twist linear message, or an angle in the angular message. If a vector is sent (non-zero) the angle will be discarded.
+
 The Twist message will be parsed as such : 
 ```
-heading = message.linear
+heading = atan2(message.linear.y, message.linear.x)
+```
+or if no vector is sent : 
+```
+heading = message.angular.z
 ```
 
 ## RC Mode
