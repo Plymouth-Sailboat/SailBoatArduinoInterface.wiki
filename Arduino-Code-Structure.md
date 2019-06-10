@@ -2,7 +2,7 @@ The Arduino code is structured in such a way to be as generic as possible. Such 
 
 # Software Architecture
 
-![SW-Archi](http://165.227.238.42/wp-content/uploads/2018/02/SWArch-Arduino.svg)
+![SW-Archi](https://raw.githubusercontent.com/Plymouth-Sailboat/plymouth-sailboat.github.io/master/img/SWArch-Arduino.svg)
 
 The architecture is quite simple : 
 The main code revolves around the class Sailboat. You can see this class as the hardware container of all the components of the boat.
