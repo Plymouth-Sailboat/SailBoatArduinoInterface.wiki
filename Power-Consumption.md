@@ -11,6 +11,6 @@ We list here batteries that were used with the boats.
 | LiPo | [Turnigy 2S 2200mAh](https://hobbyking.com/en_us/turnigy-2200mah-2s-30c-lipo-pack.html)  | This gives approximately 2-4 hours operation for the boat   |  
 | Li-ion | [20000mAh Anker](https://www.amazon.co.uk/Anker-PowerCore-20100-20000mAh-Technology-Black/dp/B00VJSGT2A)  | This battery gives a tremendous amount of power, which lets the boat be operable for more than a day  |
 
-One of the issues that were found with using consumer battery pack is that they have no on-off switches. Instead they switch on when enough power is drawn from it. 
+One of the issues found using consumer battery pack is that they have no on-off switches. Instead they switch on when enough power is drawn from it. 
 
 Normally, the current drawn by the Raspberry Pi is enough to keep it awake. But we have found ourselves multiple times with a turned off battery in the middle of a task. Be careful with it.
