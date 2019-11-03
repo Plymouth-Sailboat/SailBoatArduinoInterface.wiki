@@ -10,3 +10,4 @@ To make the boat autonomous, you need 3 main sensors, a GPS, an IMU/Compass and 
 | GPS  | [Adafruit Ultimate GPS](https://www.adafruit.com/product/746)  | Serial communication GPS | 5V  |
 | GPS  | [GlobalSat BU-353](https://www.amazon.co.uk/GlobalSat-BU-353-S4-Receiver-SiRF-Black/dp/B008200LHW)  | USB communication GPS  | 5V  |
 | Wind Sensor/Wind Anemometer  | [Davis Instrument Anemometer](https://www.davisinstruments.com/product/anemometer-for-weather-monitor-or-wizard/)  | Gives direction and speed  | 5V  |
+| Ultrasonic Wind Sensor  | [Calypso Instruments](https://calypsoinstruments.com/shop/product/ultrasonic-wired-wifi-41)  | Gives direction and speed via Bluetooth  | Self-powered  |
