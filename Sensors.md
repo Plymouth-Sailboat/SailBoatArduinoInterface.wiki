@@ -2,6 +2,8 @@ These are the sensors compatible with the Arduino code and that were used and te
 
 To make the boat autonomous, you need 3 main sensors, a GPS, an IMU/Compass and a Wind sensor (wind direction sensor). Other sensors such as the wind anemometer gives more feature and accuracy to controllers.
 
+When building the boat, it is recommended not to buy the XSens AHRS/IMU. Because it is quite expensive and cheaper IMU exists. What you really need is an IMU with a compass, capable of giving the heading of your boat compared to North. You can make your own software (fusion data) to have that information from simple IMUs too.
+
 
 | Sensor  | Model | Description | Power |
 | ------------- | ------------- | ------------- | ------------- |
