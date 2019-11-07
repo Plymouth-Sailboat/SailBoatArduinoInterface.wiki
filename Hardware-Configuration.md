@@ -1,3 +1,17 @@
+# Custom Board Configuration
+
+Here is a diagram defining the boards connectors name and their equivalent on the Arduino : 
+
+![Arduino Pin](https://raw.githubusercontent.com/Plymouth-Sailboat/plymouth-sailboat.github.io/master/img/Wiki/ArduinoPin.png)
+
+# Off-The-Shelf Board Configuration
+
+Here is a diagram defining the boards connectors name and their equivalent with the sensors and motors : 
+
+![Arduino Pin](https://raw.githubusercontent.com/Plymouth-Sailboat/plymouth-sailboat.github.io/master/img/Wiki/ArduinoPinGroove.png)
+
+# Custom Hardware Configuration
+
 We will change two files to configure the sailboat hardware. This concerns matching the pins number to the sensors, matching the address of the different I2C modules and enter the different parameters for the controls (rudder and sail : min and max angles).
 
 Normally, you would have attached the Sail actuator to the "Sail" connector, the Rudder actuator to the "Rudder" connector, etc...  
@@ -15,9 +29,48 @@ For the first config file, you will have to create a new file for your own boat.
 The second file is common to all sailboat configurations : [AutonomousSailboat/libraries/Sailboat/config-Sailboat.h](https://github.com/Plymouth-Sailboat/SailBoatArduinoInterface/blob/master/AutonomousSailboat/libraries/Sailboat/config-Sailboat.h).
 
 ## Parameter Configuration
-Let's focus on the configuration part of `config-SailboatSmall.h`. You can copy this file to make your own.
+Let's focus on the configuration part of `config-SailboatPRO.h`. You can copy this file to make your own.
 
-```/*****************************************CONFIGURATION****************************************/
+### Feature Configuration
+
+```
+/**********************************************HARDWARE********************************************/
+//RC Transceiver
+#define HK_TR6
+
+//Using Grove Shield or not
+#define SERVO_SHIELD
+
+//IMU
+//#define CMPS12_IMU
+#define XSENS_IMU
+//#define USE_ARDUINO_GPS
+//#define USE_ARDUINO_WIND
+#define FUSE_GPS_IMU
+
+
+//WIND
+#define WIND_ANEMOMETER_PIN 3
+```
+
+First we must choose the features we want on our boat. `#define HK_TR6` defines a RC receiver that we use the boat.   Implemented RC receiver are found in [config-RC.h](https://github.com/Plymouth-Sailboat/SailBoatArduinoInterface/blob/master/AutonomousSailboat/libraries/Sailboat/config-RC.h).
+
+Then we define whether we use the Servo Shield or not with `#define SERVO_SHIELD`. This defines whether you have the custom board or the off-the-shelf control box. Comment this line if you have a custom board.
+
+Then we define which IMU we use. At the moment only XSens and CMPS12 are implemented. Add your define here for your new IMU.
+
+Then we define whether GPS and Wind sensors are attached to the Arduino or the Raspberry Pi. Comment if they are on the Raspberry Pi or add them if they are on the Arduino.
+
+Finally we have an optional feature which fuses data between GPS and IMU to have better data on the velocity of the boat. Comment it if you don't want that feature.
+
+In the end, an optional anemometer is put with it's pin `#define WIND_ANEMOMETER_PIN 3`. If you don't have an anemometer comment it.
+
+We have then the configurations for the servo motors and the wind sensor.
+
+### Sensor Configuration
+
+```
+/*****************************************CONFIGURATION****************************************/
 /**CONFIG**/
 /**********/
 //WIND
@@ -97,25 +150,18 @@ This file contains the link to the configuration file above and the pin configur
 First we have the part that chooses the sailboat configuration : 
 
 ```
-#define SAILBOAT
-#define VERSION_ARDUINO "1.2"
+#define SAILBOAT_PRO
+#define VERSION_ARDUINO "2.0"
 
+#ifdef SAILBOAT_PRO
+#pragma message("SAILBOAT_PRO chosen")
+#include <config-SailboatPRO.h>
+#endif
 #ifdef SAILBOAT
-#define HK_TR6
+#pragma message("SAILBOAT chosen")
 #include <config-SailboatSmall.h>
 #endif
-#ifdef SAILBOAT_BIG
-#define FLYSKY
-#include <config-SailboatBig.h>
-#endif
-#ifdef SAILBOAT_CATAMARAN
-#define FLYSKY
-#include <config-Catamaran.h>
-#endif
-#ifdef SAILBOAT_TRIMARAN
-#define HK_TR6
-#include <config-Trimaran.h>
-#endif
+...
 ```
 
 The first line chooses the boat configuration that you have built above `#define SAILBOAT`. In your case put the name of your sailboat instead. (Change all the names in brackets <> accordingly).
@@ -128,7 +174,7 @@ In this case the sailboat configuration named "_<NAME OF YOUR SAILBOAT>_" will b
 
 ```
 #ifdef <NAME OF YOUR SAILBOAT>
-#define <HK_TR6 or FLYSKY>
+#pragma message("<NAME OF YOUR SAILBOAT> chosen")
 #include <yourconfigurationfilename>
 #endif
 ```
@@ -140,17 +186,22 @@ Now your Arduino is prepared to use the parameters of your boat.
 Next let's look at the pin configuration. Normally you shouldn't have to change it.
 
 ```
-
 /*******COMMON CONFIG********/
-
 #define EARTH_RADIUS	6371000  // Earth radius in metres
 
 /**PIN**/
 /********/
-//RUDDER
-#define RUDDER_PIN 6
-//SAIL
-#define WINCH_PIN 7
+#ifdef SERVO_SHIELD
+	#define SERVO_ADDRESS 0x40
+	#define RUDDER_SERVO 0
+	#define WINCH_SERVO 1
+	#define RUDDER2_SERVO 2
+#else
+	//RUDDER
+	#define RUDDER_PIN 6
+	//SAIL
+	#define WINCH_PIN 7
+#endif
 //WIND DIRECTION SENSOR
 #define WIND_SENSOR_PIN A0
 //BATTERY SENSOR
@@ -161,6 +212,4 @@ Next let's look at the pin configuration. Normally you shouldn't have to change 
 #define GPS_BAUD_RATE	9600
 ```
 
-These simply match the different sensors to their corresponding pins. This can be useful if you don't use our manufactured board, but connect yourself the sensors to the Arduino. In the case where you have built the boards, you shouldn't have to change it. Here is a diagram defining the boards connectors name and their equivalent on the Arduino : 
-
-![Arduino Pin](https://raw.githubusercontent.com/Plymouth-Sailboat/plymouth-sailboat.github.io/master/img/Wiki/ArduinoPin.png)
+These simply match the different sensors to their corresponding pins. This can be useful if you don't use our manufactured board, but connect yourself the sensors to the Arduino. In the case where you have built the boards, you shouldn't have to change it.
