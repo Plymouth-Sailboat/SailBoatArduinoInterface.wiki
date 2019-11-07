@@ -4,6 +4,6 @@
   * [Sensors](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Sensors)
   * [Actuators](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Actuators)
   * [Computer](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Computer)
+* [Hardware Configuration](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Hardware-Configuration)
 * [Arduino Code Structure](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Arduino-Code-Structure)
   * [Arduino Mode](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Arduino-Mode)
-* [Hardware Configuration](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Hardware-Configuration)
