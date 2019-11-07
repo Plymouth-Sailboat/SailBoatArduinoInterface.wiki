@@ -6,3 +6,4 @@
   * [Computer](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Computer)
 * [Arduino Code Structure](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Arduino-Code-Structure)
   * [Arduino Mode](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Arduino-Mode)
+* [Hardware Configuration](/Plymouth-Sailboat/SailBoatArduinoInterface/wiki/Hardware-Configuration)
