@@ -24,7 +24,7 @@ The parameters can be found by testing the sensor with the Arduino in an indepen
 
 Two configuration file exist. One for boat parameters and one common for pin numbers. We will first look at the boat parameters file `config-<SailboatName>.h` and then the common pin numbers config `config-Sailboat.h`. The latter is also used as the main configuration file, as such you have to link the parameter file `config-<SailboatName>.h` inside `config-Sailboat.h`. This will be explained later.
 
-For the first config file, you will have to create a new file for your own boat. But let us see an example file such as ours [AutonomousSailboat/libraries/Sailboat/config-SailboatSmall.h](https://github.com/Plymouth-Sailboat/SailBoatArduinoInterface/blob/master/AutonomousSailboat/libraries/Sailboat/config-SailboatSmall.h).
+For the first config file, you will have to create a new file for your own boat. But let us see an example file such as ours [AutonomousSailboat/libraries/Sailboat/config-SailboatPRO.h](https://github.com/Plymouth-Sailboat/SailBoatArduinoInterface/blob/master/AutonomousSailboat/libraries/Sailboat/config-SailboatPRO.h).
 
 The second file is common to all sailboat configurations : [AutonomousSailboat/libraries/Sailboat/config-Sailboat.h](https://github.com/Plymouth-Sailboat/SailBoatArduinoInterface/blob/master/AutonomousSailboat/libraries/Sailboat/config-Sailboat.h).
 
